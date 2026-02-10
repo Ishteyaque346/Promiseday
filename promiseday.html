@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Promise Day 💖</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe5f0 25%, #ffd6e8 50%, #f8d7ff 75%, #e5d4ff 100%);
+            min-height: 100vh;
+        }
+
+        .playfair {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Floating Hearts Animation */
+        @keyframes floatSlow {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        .heart-particle {
+            position: absolute;
+            font-size: 20px;
+            animation: floatSlow linear infinite;
+            pointer-events: none;
+        }
+
+        /* Sparkle Animation */
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 2s infinite;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(255, 192, 203, 0.3);
+        }
+
+        /* Glow Effect */
+        .glow {
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.5),
+                        0 0 40px rgba(255, 105, 180, 0.3),
+                        0 0 60px rgba(255, 105, 180, 0.2);
+        }
+
+        /* Heartbeat Animation */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(0.9); }
+            20%, 40% { transform: scale(1.1); }
+        }
+
+        .heartbeat {
+            animation: heartbeat 2s infinite;
+        }
+
+        /* Button Ripple */
+        .ripple-btn {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ec4899, #a855f7);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 9999px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .ripple-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.5),
+                        0 0 40px rgba(255, 105, 180, 0.3);
+        }
+
+        .ripple-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 50%, #a06cd5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Card Flip */
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+            height: 16rem;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Fade In Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .fade-in-delay-1 { animation-delay: 0.2s; opacity: 0; }
+        .fade-in-delay-2 { animation-delay: 0.4s; opacity: 0; }
+        .fade-in-delay-3 { animation-delay: 0.6s; opacity: 0; }
+
+        /* Confetti */
+        @keyframes confetti {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff69b4;
+            animation: confetti 3s linear;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Bounce Animation */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+
+        /* Hand Animation */
+        @keyframes handLeft {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(10px); }
+        }
+
+        @keyframes handRight {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-10px); }
+        }
+
+        .hand-left {
+            animation: handLeft 2s infinite;
+        }
+
+        .hand-right {
+            animation: handRight 2s infinite;
+        }
+
+        /* Scroll Reveal */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Container Styles */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5rem 1rem;
+        }
+
+        .text-hero {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .text-large {
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+            line-height: 1.8;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        @media (max-width: 768px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Pulse */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        /* Name Styling */
+        .name-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            padding: 1rem;
+        }
+
+        .name-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5rem, 10vw, 6rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff1493, #ff69b4, #ffd700, #ff69b4, #ff1493);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s ease-in-out infinite, float-name 3s ease-in-out infinite;
+            text-shadow: 0 0 40px rgba(255, 105, 180, 0.5);
+            letter-spacing: 0.1em;
+            position: relative;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes float-name {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.05); }
+        }
+
+        .name-decoration {
+            font-size: 2.5rem;
+            animation: spin-sparkle 4s linear infinite;
+        }
+
+        @keyframes spin-sparkle {
+            0%, 100% { transform: rotate(0deg) scale(1); opacity: 1; }
+            25% { transform: rotate(90deg) scale(1.2); opacity: 0.8; }
+            50% { transform: rotate(180deg) scale(1); opacity: 1; }
+            75% { transform: rotate(270deg) scale(1.2); opacity: 0.8; }
+        }
+
+        /* Name Glow Effect */
+        .name-title::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle, rgba(255, 105, 180, 0.3) 0%, transparent 70%);
+            animation: glow-pulse 2s ease-in-out infinite;
+            z-index: -1;
+            border-radius: 50%;
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // Floating Hearts Background
+        const FloatingHearts = () => {
+            const hearts = ['💖', '💗', '💕', '💓', '❤️', '💝'];
+            
+            return (
+                <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', overflow: 'hidden' }}>
+                    {[...Array(15)].map((_, i) => (
+                        <div
+                            key={i}
+                            className="heart-particle"
+                            style={{
+                                left: `${Math.random() * 100}%`,
+                                animationDuration: `${10 + Math.random() * 10}s`,
+                                animationDelay: `${Math.random() * 5}s`,
+                                fontSize: `${15 + Math.random() * 20}px`
+                            }}
+                        >
+                            {hearts[Math.floor(Math.random() * hearts.length)]}
+                        </div>
+                    ))}
+                </div>
+            );
+        };
+
+        // Sparkles
+        const Sparkles = () => {
+            return (
+                <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', overflow: 'hidden' }}>
+                    {[...Array(30)].map((_, i) => (
+                        <div
+                            key={i}
+                            className="sparkle"
+                            style={{
+                                left: `${Math.random() * 100}%`,
+                                top: `${Math.random() * 100}%`,
+                                animationDelay: `${Math.random() * 2}s`,
+                                animationDuration: `${1 + Math.random() * 2}s`
+                            }}
+                        />
+                    ))}
+                </div>
+            );
+        };
+
+        // Hero Section
+        const HeroSection = ({ onMakePromise }) => {
+            const [displayText, setDisplayText] = useState('');
+            const fullText = "I promise to stand by you\nin every smile, every storm,\nand every dream —\ntoday and always.";
+            
+            useEffect(() => {
+                let index = 0;
+                const timer = setInterval(() => {
+                    if (index <= fullText.length) {
+                        setDisplayText(fullText.slice(0, index));
+                        index++;
+                    } else {
+                        clearInterval(timer);
+                    }
+                }, 50);
+                return () => clearInterval(timer);
+            }, []);
+
+            return (
+                <div className="section fade-in" style={{ flexDirection: 'column', position: 'relative' }}>
+                    <div style={{ textAlign: 'center', zIndex: 10 }}>
+                        <h1 className="text-hero playfair gradient-text heartbeat">
+                            💍 Happy Promise Day
+                        </h1>
+                        
+                        <div className="name-container" style={{ margin: '1.5rem 0' }}>
+                            <div className="name-decoration">✨</div>
+                            <h2 className="name-title">Ayat</h2>
+                            <div className="name-decoration">✨</div>
+                        </div>
+                        
+                        <div className="glass" style={{ padding: '2.5rem 2rem', maxWidth: '42rem', margin: '0 auto 2.5rem' }}>
+                            <p className="text-large" style={{ color: '#1f2937', whiteSpace: 'pre-line', minHeight: '200px' }}>
+                                {displayText}
+                                <span className="pulse">|</span>
+                            </p>
+                        </div>
+
+                        <button className="ripple-btn" onClick={onMakePromise}>
+                            Make a Promise 💖
+                        </button>
+                    </div>
+
+                    <div style={{ position: 'absolute', bottom: '2.5rem' }} className="bounce">
+                        <div style={{ fontSize: '2.5rem' }}>👇</div>
+                    </div>
+                </div>
+            );
+        };
+
+        // Promise Cards
+        const PromiseCards = () => {
+            const promises = [
+                {
+                    front: "I promise to",
+                    back: "always support you",
+                    icon: "🤝",
+                    gradient: "linear-gradient(135deg, #f472b6, #fb7185)"
+                },
+                {
+                    front: "I promise to",
+                    back: "respect and understand you",
+                    icon: "💫",
+                    gradient: "linear-gradient(135deg, #c084fc, #f472b6)"
+                },
+                {
+                    front: "I promise to",
+                    back: "choose you — every day",
+                    icon: "💝",
+                    gradient: "linear-gradient(135deg, #fb7185, #c084fc)"
+                }
+            ];
+
+            return (
+                <div className="section">
+                    <div className="container">
+                        <h2 className="text-hero playfair gradient-text scroll-reveal" style={{ marginBottom: '4rem' }}>
+                            My Promises to You
+                        </h2>
+
+                        <div className="card-grid">
+                            {promises.map((promise, index) => (
+                                <div
+                                    key={index}
+                                    className={`flip-card scroll-reveal fade-in-delay-${index + 1}`}
+                                >
+                                    <div className="flip-card-inner">
+                                        <div 
+                                            className="flip-card-front glass" 
+                                            style={{ background: promise.gradient }}
+                                        >
+                                            <div style={{ fontSize: '4rem', marginBottom: '1rem' }}>{promise.icon}</div>
+                                            <h3 style={{ fontSize: '1.5rem', fontWeight: 600, color: 'white' }} className="playfair">
+                                                {promise.front}
+                                            </h3>
+                                        </div>
+                                        <div 
+                                            className="flip-card-back glass" 
+                                            style={{ background: promise.gradient }}
+                                        >
+                                            <p style={{ fontSize: '1.5rem', fontWeight: 700, color: 'white', textAlign: 'center' }} className="playfair">
+                                                {promise.back}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // Emotional Section
+        const EmotionalSection = () => {
+            return (
+                <div className="section">
+                    <div style={{ textAlign: 'center' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '2rem', marginBottom: '2.5rem' }} className="scroll-reveal">
+                            <div style={{ fontSize: '5rem' }} className="hand-left">🤚</div>
+                            <div style={{ fontSize: '4rem' }} className="heartbeat">❤️</div>
+                            <div style={{ fontSize: '5rem' }} className="hand-right">🤚</div>
+                        </div>
+
+                        <div className="glass scroll-reveal" style={{ padding: '2rem 3rem', maxWidth: '48rem', margin: '0 auto' }}>
+                            <p style={{ fontSize: '1.875rem', color: '#1f2937', lineHeight: 1.6 }} className="playfair">
+                                <em>"I promise to hold your hand<br />
+                                even when the road gets tough."</em>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // Final Section
+        const FinalSection = ({ onShare }) => {
+            return (
+                <div className="section">
+                    <div style={{ textAlign: 'center', maxWidth: '56rem' }}>
+                        <div className="glass glow scroll-reveal" style={{ padding: '4rem 3rem', marginBottom: '2.5rem' }}>
+                            <p style={{ fontSize: '2.25rem', color: '#1f2937', lineHeight: 1.5, marginBottom: '1.5rem' }} className="playfair">
+                                <em>"Promises aren't just words,<br />
+                                they're feelings kept forever."</em>
+                            </p>
+                            <div style={{ fontSize: '4rem', marginBottom: '1rem' }}>💞</div>
+                            <h3 className="gradient-text playfair" style={{ fontSize: '2rem', fontWeight: 700 }}>
+                                Happy Promise Day
+                            </h3>
+                        </div>
+
+                        <button className="ripple-btn" onClick={onShare} style={{ fontSize: '1.25rem', padding: '1.25rem 3rem' }}>
+                            Share the Freinds ✨
+                        </button>
+
+                        <div className="scroll-reveal" style={{ marginTop: '4rem', color: '#4b5563' }}>
+                            <p style={{ fontSize: '1.125rem' }}>Made with 💖 for you</p>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // Confetti Effect
+        const createConfetti = () => {
+            const colors = ['#ff69b4', '#ff1493', '#c71585', '#db7093', '#ffc0cb'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        };
+
+        // Scroll Reveal Observer
+        const useScrollReveal = () => {
+            useEffect(() => {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                document.querySelectorAll('.scroll-reveal').forEach(el => {
+                    observer.observe(el);
+                });
+
+                return () => observer.disconnect();
+            }, []);
+        };
+
+        // Main App
+        const App = () => {
+            useScrollReveal();
+
+            const handleMakePromise = () => {
+                createConfetti();
+                setTimeout(() => {
+                    window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
+                }, 500);
+            };
+
+            const handleShare = () => {
+                createConfetti();
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Happy Promise Day 💖',
+                        text: 'I promise to stand by you in every smile, every storm, and every dream!',
+                    }).catch(() => {});
+                } else {
+                    alert('💖 Share this beautiful promise with someone special!');
+                }
+            };
+
+            return (
+                <>
+                    <FloatingHearts />
+                    <Sparkles />
+                    <HeroSection onMakePromise={handleMakePromise} />
+                    <PromiseCards />
+                    <EmotionalSection />
+                    <FinalSection onShare={handleShare} />
+                </>
+            );
+        };
+
+        // Render
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
